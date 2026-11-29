@@ -2,7 +2,7 @@
 
 > 文件路径：`docs/spec/steering/tech-stack.md`
 > 创建步骤：STEP 1（首次立规矩时生成）
-> ⚠️ 本文件**不随 version 变更**。技术栈变更属于重大决策，应升级 version 并记录原因
+> ⚠️ 本文件**不随 version 变更**。技术栈变更属于重大决策，应记录原因并请用户明确决定是否开启新 version；不得自动切换
 
 ---
 

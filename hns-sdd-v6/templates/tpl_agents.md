@@ -18,10 +18,12 @@
 2. `docs/spec/steering/project-rules.md` — 协作 / Git / 测试门槛
 3. `docs/spec/steering/tech-stack.md` — 锁定技术栈
 4. `docs/spec/steering/style-guide.md` — 命名 / 错误格式 / 日志
-5. `docs/spec/versions/{{VERSION}}/constitution.md` — 项目宪法（vN+1 沿用 v1）
+5. 首版实际目录中的 `constitution.md` — 项目宪法（按版本索引定位，后续版本沿用）
 6. `docs/spec/versions/{{VERSION}}/requirements.md` — 当前 version 需求（vN 阶段 STEP 2+ 必读）
 
 > `{{VERSION}}` 替换为 `docs/spec/README.md` 中 `current_version` 的值。
+
+`current_version: null` 表示没有活跃 version。用户明确要求结束当前版本且文档对齐通过后，自动创建并启用下一版；若用户明确要求只结束，则保持 `null`。完成 TASK、阶段或发布不触发版本切换。
 
 ---
 
@@ -39,8 +41,8 @@
 ## 跨 version 引用规范
 
 - REQ/AC 编号建议带 version 前缀（如 `v1.REQ-001`、`v2.REQ-001`）
-- constitution 引用 `docs/spec/versions/v1/constitution.md`（v1 是唯一权威源）
-- data.md / api.md 跨 version 引用时使用 `docs/spec/versions/v1/data.md` 显式路径
+- constitution 引用首版的实际目录路径（由版本索引确定，结束后可能为 `v1-finished/`）
+- data.md / api.md 跨 version 引用时使用版本索引中实际存在的路径，并说明继承来源与本版变更；核对数据字段、API 契约和迁移/兼容性
 
 ---
 

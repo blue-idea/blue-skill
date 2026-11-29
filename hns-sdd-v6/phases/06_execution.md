@@ -12,14 +12,14 @@
 
 | 文件 | 说明 | 是否必读 |
 |------|------|:------:|
-| `docs/spec/versions/{{VERSION}}/constitution.md` | 项目宪章 · 所有编码约束 | ● |
+| 首版实际目录中的 `constitution.md` | 项目宪章 · 所有编码约束 | ● |
 | `docs/spec/versions/{{VERSION}}/requirements.md` | 需求与验收标准 | ● |
 | `docs/spec/versions/{{VERSION}}/tasks.md` | 当前任务详情 | ● |
 | `docs/spec/test_strategy.md` | 测试策略简报 | ● |
 | `phases/qa_engine.md` | QA 方法论（按 `_测试类型:` 查阅对应章节） | ● |
 | `docs/spec/versions/{{VERSION}}/design.md` | 架构约束 | ○ 涉及架构决策时 |
-| `docs/spec/versions/{{VERSION}}/data.md` | 数据库设计 | ○ 涉及数据层时 |
-| `docs/spec/versions/{{VERSION}}/api.md` | 接口设计 | ○ 涉及接口时 |
+| 本版或继承的 `data.md` | 数据库设计；按版本索引定位实际路径 | ○ 涉及数据层时 |
+| 本版或继承的 `api.md` | 接口设计；按版本索引定位实际路径 | ○ 涉及接口时 |
 | `templates/tpl_ac_matrix.md` | AC 验收矩阵格式 | ○ 输出验收报告时 |
 | `templates/tpl_test_report.md` | 测试报告格式 | ○ 阶段收尾时 |
 
@@ -414,9 +414,9 @@ error_handling → 503（依赖宕机）/ 429（超速率限制）
 
 1. `docs/spec/versions/{{VERSION}}/tasks.md` → 本任务状态改为 `[x]`（写入任务分支，随下方合并进主分支）
 2. `docs/spec/versions/{{VERSION}}/traceability.md` → 状态改为 `done`，填入实现文件与测试文件路径
-3. 数据库结构变更时 → 同步更新 `docs/spec/versions/{{VERSION}}/data.md`
-4. 接口变更时 → 同步更新 `docs/spec/versions/{{VERSION}}/api.md`
-5. 阶段或 version 收尾时 → 按 `templates/tpl_test_report.md` 输出测试报告到 `docs/spec/versions/{{VERSION}}/reports/{{REPORT_ID}}-report.md`，计算质量评分
+3. 数据库结构变更时 → 同步更新本版 `data.md`，核对继承来源、旧版契约、迁移及受影响的接口和测试
+4. 接口变更时 → 同步更新本版 `api.md`，核对数据字段映射、旧版契约、兼容性及契约测试；不得改写已结束版本的历史定义来伪装一致
+5. 阶段收尾时 → 按 `templates/tpl_test_report.md` 输出测试报告到 `docs/spec/versions/{{VERSION}}/reports/{{REPORT_ID}}-report.md`，计算质量评分。TASK 或阶段收尾不自动结束 version；用户明确要求结束时，才按 `SKILL.md` 的“版本结束对齐”检查并关闭版本，对齐通过后自动创建并启用下一版（用户明确要求只结束时除外）
 6. 完成本节「合并回主分支」；**合并成功前，禁止向用户宣告本 TASK 已完成，也禁止开始下一项 TASK**
 
 ### 合并回主分支

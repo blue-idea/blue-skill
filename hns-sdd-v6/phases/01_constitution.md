@@ -7,7 +7,7 @@
 > - `docs/spec/steering/project-rules.md` / `tech-stack.md` / `style-guide.md`（仅首次创建）
 > - `docs/spec/versions/{{VERSION}}/constitution.md`（v1 首次生成；vN+1 引用 v1）
 > **模板参考**：`templates/tpl_constitution.md`
-> **路径变量**：`{{VERSION}}` 取自 `docs/spec/README.md` 的 `current_version` 字段；首次进入 STEP 1 取 `v1`
+> **路径变量**：`{{VERSION}}` 取自 `docs/spec/README.md` 的 `current_version` 字段；首次创建前须有用户明确的开启 v1 指令
 >
 > > **v2+ 注意事项**：`constitution.md`、`steering/`、`test_strategy.md`、`info.md` 为项目级资产，v2+ 不重复生成。v2+ 的 per-version 核心文件为 `requirements.md`、`tasks.md`、`traceability.md`。
 
@@ -38,7 +38,7 @@
 
 3. 所有维度确认后：
 
-   - **首次进入 STEP 1**（无既有目录）：
+   - **首次进入 STEP 1**（无既有目录，且用户已明确要求开启 v1）：
      1. 创建 `docs/spec/versions/v1/` 目录。
      2. 生成 `docs/spec/README.md`，写入：
         ```yaml
@@ -49,7 +49,7 @@
      3. 生成 `docs/spec/steering/project-rules.md`、`tech-stack.md`、`style-guide.md`（从 constitution 拆出"如何做事"部分，避免重复）。
      4. 生成 `docs/AGENTS.md`，指向 `docs/spec/README.md` 与 `docs/spec/steering/`。
      5. 生成 `docs/spec/versions/v1/constitution.md`。
-   - **vN+1**（`constitution.md` 已存在 v1）：沿用 v1，**不重新生成**。如需微调，沿用项目"宪法修订"流程（重大变更 → 升级 version；微调 → 直接修改 v1 并在 `docs/spec/versions/v1/constitution.md` 顶部记录变更日志）。
+   - **vN+1**（用户单独明确开启，或明确结束 vN 后自动开启，且首版 `constitution.md` 已存在）：沿用首版，**不重新生成**。如需微调，沿用项目"宪法修订"流程；重大变更须由用户明确决定版本切换，微调则修改首版并在其顶部记录变更日志。首版目录如已结束，使用版本索引中的实际路径。
 
 4. 与用户二次确认文件内容，定稿后**禁止再修改**（如需变更须显式通知并记录原因）。
 

@@ -61,11 +61,11 @@ docs/
         │   ├── ac/TASK-XXX-AC.md
         │   ├── reports/REPORT_ID-report.md
         │   └── analysis-report-{{DATE}}.md
-        ├── v2/                     # v1 完成后新建（精简：仅 per-version 变化文件）
+        ├── v2/                     # 用户明确结束 v1 后自动创建，或明确要求开启时创建
         │   ├── requirements.md     # 必建：本 version 需求
-        │   ├── design.md           # 按需（沿用 v1 则引用 versions/v1/design.md）
-        │   ├── data.md             # 按需（沿用 v1 则引用 versions/v1/data.md）
-        │   ├── api.md              # 按需（沿用 v1 则引用 versions/v1/api.md）
+        │   ├── design.md           # 按需（沿用旧版则引用实际目录）
+        │   ├── data.md             # 按需（沿用旧版则引用实际目录）
+        │   ├── api.md              # 按需（沿用旧版则引用实际目录）
         │   ├── tasks.md            # 必建：本 version 任务
         │   ├── traceability.md
         │   ├── ac/
@@ -76,16 +76,25 @@ docs/
 
 ### Version 生命周期
 
-| 阶段 | 操作 |
-|------|------|
-| 启动 vN | 在 `docs/spec/versions/vN/` 内从零编写 6 个 STEP 产出 |
-| vN 完成 | 目录改名为 `docs/spec/versions/vN-finished/`（标记 finish），同时 `docs/spec/README.md` 的 `current_version` 字段更新为 `vN+1` |
-| 启动 vN+1 | 在 `docs/spec/versions/vN+1/` 内新建文件，**constitution/steering 沿用**，其他文档按 vN+1 范围编写；跨 version 引用通过 `versions/v1/constitution.md` 等显式路径 |
+只有用户明确要求“开启/启动某个 version”或“结束/关闭某个 version”，才触发版本切换。明确结束 vN 包含在对齐通过后自动创建并启用 vN+1，除非用户同时明确要求只结束、不创建下一版。完成 STEP、TASK、测试、发布或报告，都不能被推断为版本结束。若没有活跃版本且用户未指定要开启的版本，先确认版本号；不得自行创建版本目录或填写 `current_version`。
 
- v1 完成门槛（强制）：v1 必须覆盖项目主体骨架的完整可交付——包括核心数据模型、主流程 UI、后端服务与端到端集成验收全部通过——方可标记为 finished 并切换到 v2。**禁止将主体项目搭建期间的功能迭代拆分为多个 version**；v2+ 仅用于主体完成后的增量功能扩展。
+| 用户指令 | 操作 |
+|------|------|
+| 明确开启 vN | 检查版本号与现有索引；若已有其他 active 版本，先报告冲突，不擅自关闭它。否则在 `docs/spec/versions/vN/` 建立所需文件，将该版本标记为 `active` 并设置 `current_version: vN`；**constitution/steering 沿用**，其他文档按 vN 范围编写 |
+| 明确结束 vN | 先确认 vN 是当前 active 版本、`vN+1/` 没有冲突，再执行下方“版本结束对齐”；解决阻塞项后将目录改名为 `vN-finished/`，修复引用；创建 `vN+1/` 并标记 `active`，设置 `current_version: vN+1`。新版本的需求与任务待用户给出范围后编写 |
+| 明确只结束 vN、不创建下一版 | 完成同样的对齐与归档，设置 `current_version: null`；后续须由用户明确要求开启版本 |
+
+### 版本结束对齐
+
+结束前核对当前版本的 `requirements.md`、`design.md`、`data.md`、`api.md`、`tasks.md`、`traceability.md`、AC 矩阵、测试报告及项目级 `README.md` / steering 与真实实现和测试证据；按变更影响同步修正文档，记录未完成项。特别比较历次版本的有效数据模型与 API 契约：确认每个继承来源、字段/约束/迁移和端点/请求响应/错误码的变化，检查兼容性、迁移路径与契约测试；不能把旧版文件的过时定义当作当前契约。存在未解决的冲突、缺失的迁移或验收证据时，报告并保持版本 active，不标记 finished，也不创建下一版。完成对齐后再改名、修复引用；新版本在索引中明确继承的 data/API 基线。目录或索引冲突时先报告，不覆盖既有版本。
+
+### 多版本 data/API 一致性
+
+每次设计、审查、实现或结束版本，都从版本索引定位实际目录（`vN/` 或 `vN-finished/`），追溯当前版本所继承的最近有效 `data.md` / `api.md`，形成“基线 + 本版变更”的有效契约。未变化时显式引用实际存在的文件；变化时在本版文档写明沿用项、变更项和迁移/兼容方案，并同步 `design.md`、关联 REQ/AC、TASK、追溯矩阵和测试。数据字段与 API 请求/响应必须相互匹配；同一概念跨版本不得出现无说明的矛盾定义。无法确认的兼容性或迁移要求列为待决项，不自行宣称一致。
+
 ### 路径变量
 
-下文所有路径中的 `{{VERSION}}` 占位符，AI 必须先读 `docs/spec/README.md` 的 `current_version` 字段，替换为真实 version（如 `v1`）再使用。
+下文所有路径中的 `{{VERSION}}` 占位符，AI 必须先读 `docs/spec/README.md` 的 `current_version` 字段，替换为真实 version（如 `v1`）再使用。若值为 `null`，先等待用户明确开启版本；跨版本引用须按版本索引使用实际存在的目录名。
 
 ## 上下文加载矩阵
 
@@ -95,19 +104,19 @@ docs/
 |:---:|------|--------|
 | STEP 0 | `phases/00_agents.md` | 无 |
 | STEP 1 | `phases/00_agents.md`、`phases/01_constitution.md`、`docs/spec/steering/`（如已存在） | `templates/tpl_constitution.md`、`phases/qa_engine.md` 第 7 阶段 |
-| STEP 2 | `phases/00_agents.md`、`phases/02_requirements.md`、`docs/spec/versions/{{VERSION}}/constitution.md`、`docs/spec/steering/` | `templates/tpl_requirements.md`、`phases/qa_engine.md` 第 1 阶段 |
-| STEP 3 | `phases/00_agents.md`、`phases/03_design.md`、`docs/spec/versions/{{VERSION}}/constitution.md`、`docs/spec/versions/{{VERSION}}/requirements.md`、`docs/spec/steering/` | 项目已有 `data.md` / `api.md` 约束 |
+| STEP 2 | `phases/00_agents.md`、`phases/02_requirements.md`、首版实际目录中的 `constitution.md`、`docs/spec/steering/` | `templates/tpl_requirements.md`、`phases/qa_engine.md` 第 1 阶段 |
+| STEP 3 | `phases/00_agents.md`、`phases/03_design.md`、首版实际目录中的 `constitution.md`、`docs/spec/versions/{{VERSION}}/requirements.md`、`docs/spec/steering/` | 历次版本的有效 `data.md` / `api.md` 契约 |
 | STEP 4 | `phases/00_agents.md`、`phases/04_analysis.md`、`docs/spec/versions/{{VERSION}}/requirements.md`、`docs/spec/versions/{{VERSION}}/design.md` | `docs/spec/versions/{{VERSION}}/data.md`、`docs/spec/versions/{{VERSION}}/api.md`、`templates/tpl_analysis_report.md` |
 | STEP 5 | `phases/00_agents.md`、`phases/05_tasks.md`、`docs/spec/versions/{{VERSION}}/requirements.md`、`docs/spec/versions/{{VERSION}}/design.md`、`phases/qa_engine.md` 第 1 阶段 | `templates/tpl_tasks.md`、`templates/tpl_test_strategy.md`、`templates/tpl_info.md`、`templates/tpl_traceability.md`、`docs/spec/versions/{{VERSION}}/data.md`、`docs/spec/versions/{{VERSION}}/api.md` |
-| STEP 6 | `phases/00_agents.md`、`phases/06_execution.md`、`phases/tdd.md`、`docs/spec/versions/{{VERSION}}/constitution.md`、`docs/spec/versions/{{VERSION}}/requirements.md`、`docs/spec/versions/{{VERSION}}/tasks.md` | `phases/qa_engine.md` 对应阶段、`phases/testing-anti-patterns.md`、`docs/spec/test_strategy.md`、`docs/spec/versions/{{VERSION}}/design.md`、`docs/spec/versions/{{VERSION}}/data.md`、`docs/spec/versions/{{VERSION}}/api.md`、`templates/tpl_ac_matrix.md`、`templates/tpl_test_report.md` |
+| STEP 6 | `phases/00_agents.md`、`phases/06_execution.md`、`phases/tdd.md`、首版实际目录中的 `constitution.md`、`docs/spec/versions/{{VERSION}}/requirements.md`、`docs/spec/versions/{{VERSION}}/tasks.md` | `phases/qa_engine.md` 对应阶段、`phases/testing-anti-patterns.md`、`docs/spec/test_strategy.md`、本版或继承的 `design.md` / `data.md` / `api.md`、`templates/tpl_ac_matrix.md`、`templates/tpl_test_report.md` |
 
-> **跨 version 引用**：vN+1 的 STEERING / constitution 沿用 v1；其他文档若需引用 v1 内容，路径写为 `docs/spec/versions/v1/...`。
+> **跨 version 引用**：vN+1 的 STEERING / constitution 沿用首版；其他文档引用旧版时，按版本索引写实际目录路径（如已结束的 `docs/spec/versions/v1-finished/...`）。
 
 ## 执行路由
 
 根据用户请求选择入口：
 
-- 新项目从零开始：在 `docs/spec/versions/v1/` 内按 STEP 0 到 STEP 6 顺序推进。
+- 新项目从零开始：先取得用户明确的开启版本指令，再在指定版本内按 STEP 0 到 STEP 6 顺序推进。
 - 已有项目但缺少规格：定位缺失文件对应的 STEP，先补齐并确认，再继续后续阶段。
 - 已有 `docs/spec/versions/{{VERSION}}/tasks.md`，用户要求执行任务：直接进入 STEP 6。
 - 用户要求代码和规格对齐：先识别涉及的规格文件，再按影响范围回退到 STEP 2、3、4 或 5。
@@ -116,6 +125,7 @@ docs/
 ## 工作规则
 
 1. 先确认当前 SDD 阶段、目标输出文件和已有 `docs/spec/` 状态；读取 `docs/spec/README.md` 取得 `current_version`。
+   没有活跃版本时，不自行开启或结束版本；用户明确要求结束当前版本时，按生命周期规则自动创建并启用下一版，除非用户明确排除。
 2. 只加载当前阶段所需文件；长文档按章节查阅。
 3. 对需要用户确认的阶段，逐项提问并等待明确确认，不自行定稿关键规格。
 4. 所有需求必须可验收、可测试，并与 REQ/AC 编号绑定。跨 version 时 REQ 编号建议带 version 前缀（如 `v1.REQ-001`）避免冲突。

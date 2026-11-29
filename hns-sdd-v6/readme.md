@@ -112,7 +112,7 @@ docs/
         │   ├── analysis-report-{{DATE}}.md
         │   ├── ac/TASK-XXX-AC.md
         │   └── reports/REPORT_ID-report.md
-        └── v2/                   # 精简 version（仅 per-version 变化文件）
+        └── v2/                   # 明确结束 v1 且对齐通过后自动创建
             ├── requirements.md
             ├── design.md         # 按需（沿用 v1 则引用）
             ├── data.md           # 按需（沿用 v1 则引用）
@@ -176,7 +176,9 @@ $hns-sdd-v4 当前 TASK 的实现需要修改 docs/spec/versions/{{VERSION}}/api
 - 每次只读取当前阶段需要的文档，长文档按章节查阅。
 - 所有项目产出写入 `docs/spec/versions/{{VERSION}}/`，按 version 拆分目录；不要写回技能目录。
 - `{{VERSION}}` 取自 `docs/spec/README.md` 的 `current_version` 字段。
-- version 完成后，将目录改名为 `vN-finished/` 并更新 `docs/spec/README.md` 的 `current_version`。
+- 用户明确要求结束当前 version 时，才执行结束流程；对齐通过后自动创建并启用下一版。TASK、阶段、测试或发布完成不触发版本切换。
+- 用户明确要求结束时，先对齐需求、设计、data/API、任务、追溯矩阵、验收和测试报告与实际实现；核对各版本 data/API 的继承来源、字段/接口变化、迁移、兼容性与契约测试。未解决冲突时保持 active。
+- 对齐通过后才将目录改名为 `vN-finished/`，修复引用，创建 `vN+1/` 并把 `current_version` 设为 `vN+1`；用户明确要求只结束时，才设为 `null`。新版本的需求和任务待范围明确后编写。
 - 用户未确认的规格不视为定稿。
 - 测试结果必须来自真实执行，不能伪造 PASS。
 - 无法执行的验收项标记为 `BLOCKED`，并写明原因。

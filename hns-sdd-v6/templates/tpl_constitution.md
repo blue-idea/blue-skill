@@ -1,7 +1,7 @@
 # 项目宪法（Constitution）
 
 > 文件路径：`docs/spec/versions/{{VERSION}}/constitution.md`
-> `{{VERSION}}` 取自 `docs/spec/README.md` 的 `current_version` 字段；首次进入 STEP 1 取 `v1`
+> `{{VERSION}}` 取自 `docs/spec/README.md` 的 `current_version` 字段；首次创建须先有用户明确的开启 v1 指令
 > 版本：{{VERSION}} · 日期：{{DATE}}
 
 ---
@@ -70,6 +70,8 @@ docs/
 ├── AGENTS.md                       # 项目级 Agent 入口
 └── spec/
     ├── README.md                   # 版本索引（含 current_version 字段）
+    ├── test_strategy.md            # 项目级测试策略
+    ├── info.md                     # 项目级测试账号与数据（gitignore）
     ├── steering/                   # 项目级恒定规则（不随 version 变更）
     │   ├── project-rules.md        # 协作 / Git / 测试门槛
     │   ├── tech-stack.md           # 锁定技术栈
@@ -82,13 +84,12 @@ docs/
         │   ├── data.md             # 数据库设计（如有）
         │   ├── api.md              # API 接口设计（如有）
         │   ├── tasks.md            # 任务拆分清单
-        │   ├── info.md             # 测试账号与测试数据（gitignore）
         │   ├── traceability.md     # 可追溯性矩阵
         │   ├── analysis-report-{{DATE}}.md
         │   ├── ac/                 # 各任务 AC 验收矩阵
         │   │   └── TASK-XXX-AC.md
         │   └── reports/
         │       └── REPORT_ID-report.md
-        └── v2/                     # v1 完成后建立
+        └── v2/                     # 明确结束 v1 且对齐通过后自动建立
             └── ...
 ```
